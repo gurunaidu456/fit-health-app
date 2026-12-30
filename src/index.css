@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-food-primary: #16a34a;
+  --color-food-hover: #15803d;
+  --color-food-deep: #14532d;
+  --color-food-light: #f0fdf4;
+  --color-food-tint: #dcfce7;
+  --color-food-border: #bbf7d0;
+
+  --color-body-primary: #dc2626;
+  --color-body-hover: #b91c1c;
+  --color-body-deep: #7f1d1d;
+  --color-body-light: #fef2f2;
+  --color-body-tint: #fee2e2;
+  --color-body-border: #fecaca;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #0f172a;
+    outline-offset: 2px;
+  }
+}
+
+/* Consistent commercial card surfaces (single-elevation depth) */
+@layer components {
+  .fit-card {
+    background-color: #ffffff;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 1.5rem;
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.04),
+      0 8px 24px -12px rgba(15, 23, 42, 0.06);
+  }
+
+  .fit-card-interactive {
+    transition:
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fit-card-interactive:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow:
+      0 4px 10px -2px rgba(15, 23, 42, 0.06),
+      0 16px 32px -16px rgba(15, 23, 42, 0.12);
+  }
+
+  .fit-card-food {
+    background-color: #ffffff;
+    border: 1px solid rgba(187, 247, 208, 0.95);
+    border-radius: 1.5rem;
+    box-shadow:
+      0 1px 2px rgba(20, 83, 45, 0.04),
+      0 10px 24px -14px rgba(22, 163, 74, 0.12);
+  }
+
+  .fit-card-food-hover {
+    transition:
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fit-card-food-hover:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: #86efac;
+    box-shadow:
+      0 4px 12px -2px rgba(22, 163, 74, 0.08),
+      0 18px 32px -16px rgba(20, 83, 45, 0.16);
+  }
+
+  .fit-card-body {
+    background-color: #ffffff;
+    border: 1px solid rgba(254, 202, 202, 0.95);
+    border-radius: 1.5rem;
+    box-shadow:
+      0 1px 2px rgba(127, 29, 29, 0.04),
+      0 10px 24px -14px rgba(220, 38, 38, 0.12);
+  }
+
+  .fit-card-body-hover {
+    transition:
+      transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .fit-card-body-hover:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: #fca5a5;
+    box-shadow:
+      0 4px 12px -2px rgba(220, 38, 38, 0.08),
+      0 18px 32px -16px rgba(127, 29, 29, 0.16);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Smooth page & card entrances (compositor-only: transform & opacity) */
+@keyframes fit-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fit-enter {
+  animation: fit-fade-up 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fit-stagger-1 {
+  animation: fit-fade-up 280ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+.fit-stagger-2 {
+  animation: fit-fade-up 280ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.fit-stagger-3 {
+  animation: fit-fade-up 280ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+.fit-stagger-4 {
+  animation: fit-fade-up 280ms cubic-bezier(0.16, 1, 0.3, 1) 190ms both;
+}
+
+@keyframes fit-panel-switch {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.fit-panel {
+  animation: fit-panel-switch 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fit-sheet-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.fit-sheet {
+  animation: fit-sheet-up 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fit-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fit-backdrop {
+  animation: fit-fade-in 180ms ease-out both;
+}
+
+.fit-ring-stroke {
+  transition: stroke-dashoffset 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fit-btn-press {
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.fit-btn-press:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .fit-enter,
+  .fit-stagger-1,
+  .fit-stagger-2,
+  .fit-stagger-3,
+  .fit-stagger-4,
+  .fit-panel,
+  .fit-sheet,
+  .fit-backdrop {
+    animation: none !important;
+  }
+
+  .fit-card-interactive,
+  .fit-card-food-hover,
+  .fit-card-body-hover,
+  .fit-ring-stroke,
+  .fit-btn-press {
+    transition: none !important;
+  }
+}
+
+/* Hide scrollbars on horizontal chip strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle custom scrollbars for inner panels on desktop */
+.fit-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.fit-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.fit-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.25);
+  border-radius: 9999px;
+}
+.fit-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.42);
+}

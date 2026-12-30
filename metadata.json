@@ -1,0 +1,6 @@
+{
+  "name": "FIT",
+  "description": "Your AI Health & Fitness Partner. Scan food, track nutrition, plan Indian-friendly diets, analyze body goals, build workouts, and chat with FIT AI Coach.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

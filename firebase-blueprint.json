@@ -1,0 +1,722 @@
+{
+  "entities": {
+    "UserAccountDoc": {
+      "title": "User Account Document",
+      "description": "Private root document storing account ownership, email PII, and privacy toggles for a single authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning this account.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Private email address (owner-read only).",
+          "maxLength": 254
+        },
+        "profileCompleted": {
+          "type": "boolean",
+          "description": "Whether onboarding health profile has been saved."
+        },
+        "privacySaveThumbnails": {
+          "type": "boolean",
+          "description": "Local-only preference for keeping scan thumbnails in browser storage."
+        },
+        "privacyShareCoach": {
+          "type": "boolean",
+          "description": "Preference for sharing summarized profile and log context with FIT AI Coach."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account doc was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when account doc was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "email",
+        "profileCompleted",
+        "privacySaveThumbnails",
+        "privacyShareCoach",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HealthProfileDoc": {
+      "title": "Health Profile",
+      "description": "User biometric details, goals, dietary preferences, and computed daily targets.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "age": {
+          "type": "number"
+        },
+        "heightCm": {
+          "type": "number"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "gender": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "activityLevel": {
+          "type": "string",
+          "enum": ["Sedentary", "Lightly active", "Moderately active", "Very active", "Athlete"]
+        },
+        "foodPreference": {
+          "type": "string",
+          "enum": ["Vegetarian", "Non-vegetarian", "Vegan"]
+        },
+        "fitnessGoal": {
+          "type": "string",
+          "enum": ["Weight loss", "Muscle gain", "Maintain weight"]
+        },
+        "workoutExperience": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "workoutLocation": {
+          "type": "string",
+          "enum": ["Home workout", "Gym workout"]
+        },
+        "equipment": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "allergies": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "dietaryRestrictions": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "dailyCalorieGoal": {
+          "type": "number"
+        },
+        "dailyProteinGoal": {
+          "type": "number"
+        },
+        "dailyWaterGlassesGoal": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "fullName",
+        "age",
+        "heightCm",
+        "weightKg",
+        "activityLevel",
+        "foodPreference",
+        "fitnessGoal",
+        "workoutExperience",
+        "workoutLocation",
+        "equipment",
+        "allergies",
+        "dietaryRestrictions",
+        "dailyCalorieGoal",
+        "dailyProteinGoal",
+        "dailyWaterGlassesGoal",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MealEntryDoc": {
+      "title": "Meal Entry",
+      "description": "Single logged meal in the user's food diary.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Breakfast", "Lunch", "Snacks", "Dinner"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "serving": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "calories": {
+          "type": "number"
+        },
+        "protein": {
+          "type": "number"
+        },
+        "carbs": {
+          "type": "number"
+        },
+        "fat": {
+          "type": "number"
+        },
+        "fiber": {
+          "type": "number"
+        },
+        "source": {
+          "type": "string",
+          "enum": ["manual", "scan", "diet-plan", "database"]
+        },
+        "isEstimate": {
+          "type": "boolean"
+        },
+        "loggedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "date",
+        "category",
+        "name",
+        "serving",
+        "calories",
+        "protein",
+        "carbs",
+        "fat",
+        "fiber",
+        "source",
+        "isEstimate",
+        "loggedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DietPlanDoc": {
+      "title": "Diet Plan",
+      "description": "Saved daily diet plan with bounded list of meal slot maps.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "planName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "hydrationTip": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "budget": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "generatedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "meals": {
+          "type": "array",
+          "description": "Bounded list of up to 10 meal slot objects."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "planName",
+        "summary",
+        "budget",
+        "generatedAt",
+        "meals",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WaterLogDoc": {
+      "title": "Water Intake Log",
+      "description": "Daily water glass count keyed by YYYY-MM-DD date string.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "glasses": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "date", "glasses", "createdAt", "updatedAt"]
+    },
+    "BodyScanDoc": {
+      "title": "Body Scan Assessment",
+      "description": "Text-only non-medical visual posture observations. Body photos are never stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "imageQualityNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "bodyProportions": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "generalShapeDescription": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "postureObservations": {
+          "type": "array",
+          "description": "Bounded list of up to 12 posture observation strings."
+        },
+        "measurementGuidance": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "fitnessGoalSuggestions": {
+          "type": "array",
+          "description": "Bounded list of up to 12 fitness suggestion strings."
+        },
+        "recommendedFocusAreas": {
+          "type": "array",
+          "description": "Bounded list of up to 12 focus area strings."
+        },
+        "disclaimer": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "date",
+        "imageQualityNote",
+        "bodyProportions",
+        "generalShapeDescription",
+        "postureObservations",
+        "measurementGuidance",
+        "fitnessGoalSuggestions",
+        "recommendedFocusAreas",
+        "disclaimer",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BodyMeasurementDoc": {
+      "title": "Body Measurement",
+      "description": "Manual tape measurement snapshot.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "heightCm": {
+          "type": "number"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "chestCm": {
+          "type": "number"
+        },
+        "waistCm": {
+          "type": "number"
+        },
+        "hipCm": {
+          "type": "number"
+        },
+        "armsCm": {
+          "type": "number"
+        },
+        "thighsCm": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "date", "heightCm", "weightKg", "createdAt", "updatedAt"]
+    },
+    "WeightEntryDoc": {
+      "title": "Weight Entry",
+      "description": "Single daily weight log record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "weightKg": {
+          "type": "number"
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "date", "weightKg", "createdAt", "updatedAt"]
+    },
+    "WorkoutPlanDoc": {
+      "title": "Active Workout Plan",
+      "description": "User's active structured workout plan with bounded exercises list.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "level": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"]
+        },
+        "estimatedMinutes": {
+          "type": "number"
+        },
+        "estimatedCaloriesBurn": {
+          "type": "number"
+        },
+        "warmup": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "cooldown": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "exercises": {
+          "type": "array",
+          "description": "Bounded list of up to 20 exercise objects."
+        },
+        "source": {
+          "type": "string",
+          "enum": ["library", "ai"]
+        },
+        "planCreatedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "title",
+        "category",
+        "level",
+        "estimatedMinutes",
+        "estimatedCaloriesBurn",
+        "warmup",
+        "cooldown",
+        "exercises",
+        "source",
+        "planCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkoutSessionDoc": {
+      "title": "Completed Workout Session",
+      "description": "Immutable completed workout history entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "completedExercises": {
+          "type": "number"
+        },
+        "totalExercises": {
+          "type": "number"
+        },
+        "completedAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "id",
+        "date",
+        "title",
+        "category",
+        "durationSeconds",
+        "completedExercises",
+        "totalExercises",
+        "completedAt",
+        "createdAt"
+      ]
+    },
+    "ChatMessageDoc": {
+      "title": "Coach Chat Message",
+      "description": "Message exchanged with FIT AI Coach or Nutrition Chat.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["coach", "nutrition"]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "sentAt": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "id", "role", "channel", "text", "sentAt", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "UserAccountDoc" },
+      "description": "Private user account root document with email PII and privacy settings."
+    },
+    "/users/{userId}/profile/{profileId}": {
+      "schema": { "$ref": "HealthProfileDoc" },
+      "description": "User biometric health profile and daily nutrition targets (doc id 'main')."
+    },
+    "/users/{userId}/meals/{mealId}": {
+      "schema": { "$ref": "MealEntryDoc" },
+      "description": "Private food diary entries owned by userId."
+    },
+    "/users/{userId}/dietPlans/{planId}": {
+      "schema": { "$ref": "DietPlanDoc" },
+      "description": "Saved daily diet plans owned by userId."
+    },
+    "/users/{userId}/waterLogs/{dateId}": {
+      "schema": { "$ref": "WaterLogDoc" },
+      "description": "Daily water glass count keyed by YYYY-MM-DD."
+    },
+    "/users/{userId}/bodyScans/{scanId}": {
+      "schema": { "$ref": "BodyScanDoc" },
+      "description": "Text-only posture assessments (no body photographs stored in Firestore)."
+    },
+    "/users/{userId}/measurements/{measurementId}": {
+      "schema": { "$ref": "BodyMeasurementDoc" },
+      "description": "Manual tape measurement history owned by userId."
+    },
+    "/users/{userId}/weightHistory/{weightId}": {
+      "schema": { "$ref": "WeightEntryDoc" },
+      "description": "Weight log entries owned by userId."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "WorkoutPlanDoc" },
+      "description": "Active workout plan owned by userId (doc id 'active')."
+    },
+    "/users/{userId}/workoutHistory/{sessionId}": {
+      "schema": { "$ref": "WorkoutSessionDoc" },
+      "description": "Immutable completed workout sessions owned by userId."
+    },
+    "/users/{userId}/chatMessages/{messageId}": {
+      "schema": { "$ref": "ChatMessageDoc" },
+      "description": "FIT AI Coach and Nutrition Chat message log owned by userId."
+    }
+  }
+}
